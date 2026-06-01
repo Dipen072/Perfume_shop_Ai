@@ -1,0 +1,211 @@
+/* 
+ * Aroma Essence - Dark Mode Custom Theme 
+ */
+
+body.dark-theme {
+  --bg-color: #0F172A; /* Slate 900 */
+  --primary-color: #F8FAFC; /* Slate 50 */
+  --primary-light: #E2E8F0; /* Slate 200 */
+  --border-color: #1E293B; /* Slate 800 */
+  --white: #1E293B; /* Slate 800 */
+  --text-muted: #94A3B8; /* Slate 400 */
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+}
+
+body.dark-theme .main-header {
+  background-color: rgba(15, 23, 42, 0.95);
+  border-bottom-color: var(--border-color);
+}
+
+body.dark-theme .navbar-brand {
+  color: var(--white);
+}
+
+body.dark-theme .nav-link {
+  color: var(--white) !important;
+}
+
+body.dark-theme .mega-menu-dropdown {
+  background-color: #1E293B;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .product-card {
+  background-color: #1E293B;
+  border-color: #334155;
+}
+
+body.dark-theme .product-image-container {
+  background-color: #0F172A;
+}
+
+body.dark-theme .action-btn {
+  background-color: #0F172A;
+  border-color: #334155;
+  color: var(--primary-color);
+}
+
+body.dark-theme .action-btn:hover {
+  background-color: var(--gold-color);
+  color: #111827;
+}
+
+body.dark-theme .brand-logo-card {
+  background-color: #1E293B;
+  border-color: #334155;
+}
+
+body.dark-theme .brand-logo-card img {
+  filter: invert(1) opacity(0.6);
+}
+
+body.dark-theme .brand-logo-card:hover img {
+  filter: invert(1) opacity(1);
+}
+
+body.dark-theme .review-card {
+  background-color: #1E293B;
+  border-color: #334155;
+}
+
+body.dark-theme .card-actions {
+  background-color: #1E293B;
+}
+
+/* Admin Dashboard Specific overrides in dark theme */
+body.dark-theme.admin-body {
+  background-color: #020617; /* Darker Slate */
+  color: #F8FAFC;
+}
+
+body.dark-theme .admin-header {
+  background-color: #0F172A;
+  border-bottom-color: #1E293B;
+}
+
+body.dark-theme .admin-header h4,
+body.dark-theme .admin-header .breadcrumb-item,
+body.dark-theme .admin-header .breadcrumb-item.active {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .header-search input {
+  background-color: #1E293B;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+body.dark-theme .stat-card {
+  background-color: #0F172A;
+  border-color: #1E293B;
+}
+
+body.dark-theme .admin-card {
+  background-color: #0F172A;
+  border-color: #1E293B;
+}
+
+body.dark-theme .admin-card-header {
+  background-color: #0F172A;
+  border-bottom-color: #1E293B;
+  color: #F8FAFC;
+}
+
+body.dark-theme .admin-card-body {
+  background-color: #0F172A;
+}
+
+body.dark-theme .table th {
+  background-color: #1E293B;
+  color: #94A3B8;
+}
+
+body.dark-theme .table td {
+  border-bottom-color: #1E293B;
+  color: #E2E8F0;
+}
+
+body.dark-theme .table-responsive {
+  border-color: #1E293B;
+}
+
+body.dark-theme .timeline-content {
+  background-color: #1E293B;
+  border-color: #334155;
+}
+
+body.dark-theme .image-upload-dropzone {
+  border-color: #334155;
+  background-color: #1E293B;
+}
+
+body.dark-theme .quick-action-btn {
+  background-color: #1E293B;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select {
+  background-color: #1E293B;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+body.dark-theme .form-control:focus,
+body.dark-theme .form-select:focus {
+  background-color: #1E293B;
+  color: #F8FAFC;
+}
+
+body.dark-theme .modal-content {
+  background-color: #0F172A;
+  border-color: #1E293B;
+  color: #F8FAFC;
+}
+
+body.dark-theme .modal-header {
+  border-bottom-color: #1E293B;
+}
+
+body.dark-theme .modal-footer {
+  border-top-color: #1E293B;
+}
+
+body.dark-theme .dropdown-menu {
+  background-color: #0F172A;
+  border-color: #1E293B;
+}
+
+body.dark-theme .dropdown-item {
+  color: #E2E8F0;
+}
+
+body.dark-theme .dropdown-item:hover {
+  background-color: #1E293B;
+  color: var(--gold-color);
+}
+
+body.dark-theme .card {
+  background-color: #0F172A;
+  border-color: #1E293B;
+}
+
+body.dark-theme .list-group-item {
+  background-color: #0F172A;
+  border-color: #1E293B;
+  color: #F8FAFC;
+}
+
+body.dark-theme .bg-light {
+  background-color: #1E293B !important;
+}
+
+body.dark-theme .text-dark {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .border {
+  border-color: #1E293B !important;
+}

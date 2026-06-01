@@ -1,0 +1,128 @@
+/* 
+ * Aroma Essence - Responsive Media Queries 
+ */
+
+@media (max-width: 1199.98px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nav-link {
+    padding: 0.75rem 1rem !important;
+  }
+  .nav-link::after {
+    bottom: 5px;
+  }
+  
+  /* Mega menu for mobile */
+  .mega-menu-dropdown {
+    position: static;
+    display: none;
+    box-shadow: none;
+    padding: 1rem 0;
+    border-top: none;
+    border-left: 2px solid var(--gold-color);
+    padding-left: 1rem;
+  }
+  .mega-menu:hover .mega-menu-dropdown {
+    display: none; /* Override hover on mobile */
+  }
+  .mega-menu.show-mobile .mega-menu-dropdown {
+    display: block;
+  }
+  
+  .hero-slider-container {
+    height: 500px;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  /* Sidebar filters toggle */
+  .filters-sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--white);
+    z-index: 1050;
+    overflow-y: auto;
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+  }
+  .filters-sidebar.active {
+    left: 0;
+  }
+  .filters-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    display: none;
+  }
+  .filters-overlay.active {
+    display: block;
+  }
+  
+  .main-footer {
+    padding: 3rem 0 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-slider-container {
+    height: 400px;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-subtitle {
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+  }
+  
+  .category-box {
+    height: 250px;
+    padding: 1.5rem;
+  }
+  
+  .brand-logo-card {
+    height: 90px;
+    padding: 1rem;
+  }
+  
+  .review-card {
+    padding: 1.5rem;
+  }
+  
+  .btn-premium, .btn-gold, .btn-premium-outline {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  .product-badge {
+    padding: 3px 8px;
+    font-size: 0.65rem;
+  }
+  .card-actions {
+    bottom: 0;
+    position: relative;
+    padding: 10px;
+    background-color: var(--white);
+  }
+  .product-card:hover .product-image {
+    transform: none;
+  }
+}
