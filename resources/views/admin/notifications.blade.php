@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notifications - Aroma Essence</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+@extends('admin.layout.structure')
+
+@section('title', 'Notifications - Aroma Essence')
+
+@section('extra_css')
   <style>
     .notif-item {
       display: flex;
@@ -35,14 +29,9 @@
     .filter-tab { padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 600; border: 1px solid #e2e8f0; cursor: pointer; background: white; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.04em; }
     .filter-tab.active { background: var(--navy-color, #111827); color: white; border-color: var(--navy-color, #111827); }
   </style>
-</head>
-<body class="admin-body">
+@endsection
 
-  <div id="admin-sidebar" class="admin-sidebar"></div>
-
-  <div class="admin-wrapper">
-    <div id="admin-header" class="admin-header"></div>
-
+@section('content')
     <div class="container-fluid py-4">
 
       <!-- Page Header -->
@@ -105,12 +94,9 @@
         </div>
       </div>
     </div>
-  </div>
+@endsection
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/admin.js"></script>
+@section('extra_js')
   <script>
     let activeFilter = 'all';
 
@@ -193,5 +179,4 @@
 
     document.addEventListener("DOMContentLoaded", renderNotifications);
   </script>
-</body>
-</html>
+@endsection

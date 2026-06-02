@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Profile - Aroma Essence</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+@extends('admin.layout.structure')
+
+@section('title', 'Admin Profile - Aroma Essence')
+
+@section('extra_css')
   <style>
     .profile-avatar-wrap { position: relative; display: inline-block; }
     .profile-avatar { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 4px solid var(--gold-color, #D4AF37); }
@@ -23,12 +17,9 @@
     .activity-item:last-child { border-bottom: none; }
     .activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-color, #D4AF37); margin-top: 5px; flex-shrink: 0; }
   </style>
-</head>
-<body class="admin-body">
-  <div id="admin-sidebar" class="admin-sidebar"></div>
-  <div class="admin-wrapper">
-    <div id="admin-header" class="admin-header"></div>
+@endsection
 
+@section('content')
     <div class="container-fluid py-4">
       <div class="mb-4">
         <h5 class="fw-bold font-headings mb-0">My Admin Profile</h5>
@@ -232,12 +223,9 @@
         </div>
       </div>
     </div>
-  </div>
+@endsection
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/admin.js"></script>
+@section('extra_js')
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const orders   = JSON.parse(localStorage.getItem("aroma_orders"))   || [];
@@ -256,5 +244,4 @@
       showToast("Avatar updated!", "success");
     }
   </script>
-</body>
-</html>
+@endsection

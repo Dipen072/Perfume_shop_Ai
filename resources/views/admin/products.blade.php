@@ -1,30 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manage Products - Aroma Essence</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
-</head>
-<body class="admin-body">
+@extends('admin.layout.structure')
 
-  <div id="admin-sidebar" class="admin-sidebar"></div>
+@section('title', 'Manage Products - Aroma Essence')
 
-  <div class="admin-wrapper">
-    <div id="admin-header" class="admin-header"></div>
-
+@section('content')
     <div class="container-fluid py-4">
+
+      @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      @endif
+
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h5 class="fw-bold font-headings mb-0">Products Catalog</h5>
         <div class="d-flex gap-2">
-          <a href="add-product.html" class="btn btn-premium btn-sm"><i class="fa-solid fa-plus me-1"></i> Add Product Page</a>
-          <button class="btn btn-gold btn-sm" data-bs-toggle="modal" data-bs-target="#addProductModal"><i class="fa-solid fa-circle-plus me-1"></i> Quick Add Modal</button>
+          <a href="{{ route('admin.products.create') }}" class="btn btn-premium btn-sm"><i class="fa-solid fa-plus me-1"></i> Add Product</a>
         </div>
       </div>
 
@@ -33,26 +24,7 @@
         <div class="admin-card-body p-3">
           <div class="row g-2 align-items-center">
             <div class="col-md-4">
-              <input type="text" id="prod-search" class="form-control form-control-sm" placeholder="Search product name or SKU..." onkeyup="filterAdminProducts()">
-            </div>
-            <div class="col-md-3">
-              <select id="prod-cat-filter" class="form-select form-select-sm" onchange="filterAdminProducts()">
-                <option value="">All Categories</option>
-                <option value="Oud & Woody">Oud & Woody</option>
-                <option value="Floral & Sweet">Floral & Sweet</option>
-                <option value="Fresh & Citrus">Fresh & Citrus</option>
-                <option value="Oriental & Spicy">Oriental & Spicy</option>
-              </select>
-            </div>
-            <div class="col-md-3">
-              <select id="prod-brand-filter" class="form-select form-select-sm" onchange="filterAdminProducts()">
-                <option value="">All Brands</option>
-                <option value="Aroma Essence">Aroma Essence</option>
-                <option value="Chanel">Chanel</option>
-                <option value="Dior">Dior</option>
-                <option value="Creed">Creed</option>
-                <option value="Tom Ford">Tom Ford</option>
-              </select>
+              <input type="text" id="prod-search" class="form-control form-control-sm" placeholder="Search product name..." onkeyup="filterAdminProducts()">
             </div>
           </div>
         </div>
@@ -67,22 +39,52 @@
                 <th style="width: 40px;"><input type="checkbox" class="custom-checkbox-table"></th>
                 <th>Product Details</th>
                 <th>Category</th>
-                <th>Brand</th>
                 <th>Price</th>
                 <th>Stock</th>
-                <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <td class="d-none">Needed to establish schema validation</td>
             <tbody id="admin-products-table-body">
-              <!-- Rendered dynamically via admin.js -->
+              @forelse($products as $product)
+              <tr id="prod-row-{{ $product->id }}">
+                <td><input type="checkbox" class="custom-checkbox-table"></td>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    @if($product->image)
+                      <img src="{{ asset('storage/'.$product->image) }}" class="rounded" style="width:48px;height:48px;object-fit:cover;">
+                    @else
+                      <div class="rounded bg-light border d-flex align-items-center justify-content-center" style="width:48px;height:48px;">
+                        <i class="fa-regular fa-image text-muted"></i>
+                      </div>
+                    @endif
+                    <div>
+                      <h6 class="mb-0 fw-bold font-headings text-gold">{{ $product->name }}</h6>
+                      <small class="text-muted">Slug: {{ $product->slug }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ $product->category->name ?? 'N/A' }}</td>
+                <td>₹{{ number_format($product->price, 2) }}</td>
+                <td>{{ $product->stock_quantity }}</td>
+                <td>
+                  <a href="{{ route('admin.products.edit', $product->id) }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen-to-square"></i></a>
+                  <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash-can"></i></button>
+                  </form>
+                </td>
+              </tr>
+              @empty
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">No products found.</td>
+              </tr>
+              @endforelse
             </tbody>
           </table>
         </div>
       </div>
     </div>
-  </div>
 
   <!-- Quick Add Product Modal -->
   <div class="modal fade" id="addProductModal" tabindex="-1">
@@ -238,14 +240,9 @@
       </div>
     </div>
   </div>
+@endsection
 
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/admin.js"></script>
-  
+@section('extra_js')
   <!-- Search/Filter helper -->
   <script>
     function filterAdminProducts() {
@@ -274,5 +271,4 @@
       });
     }
   </script>
-</body>
-</html>
+@endsection

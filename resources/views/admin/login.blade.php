@@ -8,9 +8,9 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="{{ asset('website/assets/css/style.css') }}">
+  <link rel="stylesheet" href="{{ asset('website/assets/css/admin.css') }}">
+  <link rel="stylesheet" href="{{ asset('website/assets/css/dark-mode.css') }}">
 </head>
 <body class="bg-navy d-flex align-items-center justify-content-center" style="min-height: 100vh;">
 
@@ -34,21 +34,21 @@
       <button class="btn btn-premium w-100 py-3 mb-3" type="submit"><i class="fa-solid fa-lock me-2"></i>Authenticate</button>
 
       <div class="text-center">
-        <a href="../index.html" class="small text-gold text-decoration-none">Return to Boutique Storefront</a>
+        <a href="/" class="small text-gold text-decoration-none">Return to Boutique Storefront</a>
       </div>
     </form>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
+  <script src="{{ asset('website/assets/js/products.js') }}"></script>
+  <script src="{{ asset('website/assets/js/app.js') }}"></script>
   
   <script>
     function handleAdminLogin(event) {
       event.preventDefault();
       showToast("Access Granted. Loading console...", "success");
       setTimeout(() => {
-        window.location.href = "dashboard.html";
+        window.location.href = "/admin/dashboard";
       }, 1000);
     }
   </script>

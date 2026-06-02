@@ -27,7 +27,23 @@
   <section class="pb-5">
     <div class="container">
       <div class="row g-4" id="categories-list-container">
-        <!-- Dynamically populated via JS -->
+        @forelse($categories as $c)
+          <div class="col-md-6 col-lg-3">
+            <div class="card border rounded-0 overflow-hidden h-100 shadow-sm" data-aos="fade-up">
+              <div class="position-relative" style="height: 250px; overflow: hidden;">
+                <img src="{{ $c->image ? asset('storage/'.$c->image) : asset('assets/img/placeholder.jpg') }}" alt="{{ $c->name }}" class="w-100 h-100" style="object-fit: cover;">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
+              </div>
+              <div class="card-body p-4 text-center">
+                <h5 class="font-headings fw-bold mb-2">{{ $c->name }}</h5>
+                <p class="text-xs text-muted mb-3">{{ Str::limit($c->description, 60) }}</p>
+                <a href="{{ route('shop') }}?category={{ urlencode($c->name) }}" class="btn btn-premium-outline py-2 w-100">Explore</a>
+              </div>
+            </div>
+          </div>
+        @empty
+          <div class="col-12 text-center text-muted">No categories available.</div>
+        @endforelse
       </div>
     </div>
   </section>
@@ -36,37 +52,9 @@
 @section('extra_js')
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      renderCategories();
       if (typeof AOS !== "undefined") {
         AOS.init({ once: true });
       }
     });
-
-    function renderCategories() {
-      const categories = JSON.parse(localStorage.getItem("aroma_categories")) || [];
-      const container = document.getElementById("categories-list-container");
-      
-      if (!container) return;
-
-      let html = "";
-      categories.forEach(c => {
-        html += `
-          <div class="col-md-6 col-lg-3">
-            <div class="card border rounded-0 overflow-hidden h-100 shadow-sm" data-aos="fade-up">
-              <div class="position-relative" style="height: 250px; overflow: hidden;">
-                <img src="${c.image}" alt="${c.name}" class="w-100 h-100" style="object-fit: cover;">
-                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
-              </div>
-              <div class="card-body p-4 text-center">
-                <h5 class="font-headings fw-bold mb-2">${c.name}</h5>
-                <p class="text-xs text-muted mb-3">${c.description}</p>
-                <a href="shop.html?category=${encodeURIComponent(c.name)}" class="btn btn-premium-outline py-2 w-100">Explore</a>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
   </script>
 @endsection

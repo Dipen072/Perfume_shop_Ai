@@ -1,25 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manage Categories - Aroma Essence</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
-</head>
-<body class="admin-body">
+@extends('admin.layout.structure')
 
-  <div id="admin-sidebar" class="admin-sidebar"></div>
+@section('title', 'Manage Categories - Aroma Essence')
 
-  <div class="admin-wrapper">
-    <div id="admin-header" class="admin-header"></div>
-
+@section('content')
     <div class="container-fluid py-4">
+      
+      @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      @endif
+
+      @if($errors->any())
+          <div class="alert alert-danger alert-dismissible fade show">
+              <ul class="mb-0">
+                  @foreach ($errors->all() as $error)
+                      <li>{{ $error }}</li>
+                  @endforeach
+              </ul>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+      @endif
+
       <div class="row g-4">
         <!-- Add Category Form -->
         <div class="col-lg-4">
@@ -28,18 +31,19 @@
               <h6 class="mb-0 fw-bold font-headings">Add Category</h6>
             </div>
             <div class="admin-card-body">
-              <form onsubmit="handleAddCategory(event)">
+              <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
                 <div class="mb-3">
                   <label class="form-label small">Category Name *</label>
-                  <input type="text" id="new-cat-name" class="form-control rounded-0" required>
+                  <input type="text" name="name" class="form-control rounded-0" value="{{ old('name') }}" required>
                 </div>
                 <div class="mb-3">
-                  <label class="form-label small">Image URL</label>
-                  <input type="text" id="new-cat-img" class="form-control rounded-0" placeholder="https://unsplash.com/..." required>
+                  <label class="form-label small">Image</label>
+                  <input type="file" name="image" class="form-control rounded-0">
                 </div>
                 <div class="mb-3">
                   <label class="form-label small">Description</label>
-                  <textarea id="new-cat-desc" class="form-control rounded-0" rows="3" required></textarea>
+                  <textarea name="description" class="form-control rounded-0" rows="3">{{ old('description') }}</textarea>
                 </div>
                 <button type="submit" class="btn btn-premium w-100 py-2">Create Category</button>
               </form>
@@ -63,9 +67,31 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <td class="d-none">Needed to establish schema validation</td>
-                <tbody id="admin-categories-table-body">
-                  <!-- Rendered dynamically -->
+                <tbody>
+                  @forelse($categories as $category)
+                  <tr>
+                    <td>
+                      @if($category->image)
+                        <img src="{{ asset('storage/'.$category->image) }}" alt="{{ $category->name }}" class="rounded" style="width:50px; height:50px; object-fit:cover;">
+                      @else
+                        <span class="text-muted text-xs">No image</span>
+                      @endif
+                    </td>
+                    <td class="fw-bold font-headings text-gold">{{ $category->name }}</td>
+                    <td><span class="text-xs text-muted d-block" style="max-width:300px;">{{ $category->description }}</span></td>
+                    <td>
+                      <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash-can"></i></button>
+                      </form>
+                    </td>
+                  </tr>
+                  @empty
+                  <tr>
+                      <td colspan="4" class="text-center py-4 text-muted">No categories found.</td>
+                  </tr>
+                  @endforelse
                 </tbody>
               </table>
             </div>
@@ -73,66 +99,4 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/admin.js"></script>
-  
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      renderAdminCategories();
-    });
-
-    function renderAdminCategories() {
-      const cats = JSON.parse(localStorage.getItem("aroma_categories")) || [];
-      const tbody = document.getElementById("admin-categories-table-body");
-      if (!tbody) return;
-
-      tbody.innerHTML = cats.map(c => `
-        <tr>
-          <td><img src="${c.image}" alt="${c.name}" class="rounded" style="width:50px; height:50px; object-fit:cover;"></td>
-          <td class="fw-bold font-headings text-gold">${c.name}</td>
-          <td><span class="text-xs text-muted d-block" style="max-width:300px;">${c.description}</span></td>
-          <td>
-            <button class="btn btn-sm btn-outline-danger" onclick="deleteCategory(${c.id})"><i class="fa-solid fa-trash-can"></i></button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function handleAddCategory(event) {
-      event.preventDefault();
-      const name = document.getElementById("new-cat-name").value.trim();
-      const img = document.getElementById("new-cat-img").value.trim();
-      const desc = document.getElementById("new-cat-desc").value.trim();
-
-      const cats = JSON.parse(localStorage.getItem("aroma_categories")) || [];
-      const newCat = {
-        id: cats.length > 0 ? Math.max(...cats.map(c => c.id)) + 1 : 1,
-        name: name,
-        image: img,
-        description: desc
-      };
-
-      cats.push(newCat);
-      localStorage.setItem("aroma_categories", JSON.stringify(cats));
-      showToast(`Category ${name} added successfully!`, "success");
-      
-      event.target.reset();
-      renderAdminCategories();
-    }
-
-    function deleteCategory(id) {
-      let cats = JSON.parse(localStorage.getItem("aroma_categories")) || [];
-      cats = cats.filter(c => c.id !== id);
-      localStorage.setItem("aroma_categories", JSON.stringify(cats));
-      showToast("Category deleted.", "warning");
-      renderAdminCategories();
-    }
-  </script>
-</body>
-</html>
+@endsection

@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roles & Permissions - Aroma Essence</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+@extends('admin.layout.structure')
+
+@section('title', 'Roles & Permissions - Aroma Essence')
+
+@section('extra_css')
   <style>
     .permission-group { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0; padding: 1.25rem; margin-bottom: 1rem; }
     .permission-group h6 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-color, #D4AF37); margin-bottom: 0.75rem; }
@@ -23,14 +17,9 @@
     .role-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
     .role-card.active-role { border-color: var(--gold-color, #D4AF37); box-shadow: 0 0 0 2px rgba(212,175,55,0.2); }
   </style>
-</head>
-<body class="admin-body">
+@endsection
 
-  <div id="admin-sidebar" class="admin-sidebar"></div>
-
-  <div class="admin-wrapper">
-    <div id="admin-header" class="admin-header"></div>
-
+@section('content')
     <div class="container-fluid py-4">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
@@ -96,12 +85,9 @@
         </div>
       </div>
     </div>
-  </div>
+@endsection
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/admin.js"></script>
+@section('extra_js')
   <script>
     const permissionsData = {
       administrator: {
@@ -199,5 +185,4 @@
       renderPermissionsMatrix();
     });
   </script>
-</body>
-</html>
+@endsection

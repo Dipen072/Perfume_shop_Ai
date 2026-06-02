@@ -175,7 +175,7 @@ function getPublicHeaderHTML() {
                     </form>
                   </li>
                   <li><hr class="dropdown-divider"></li>
-                  <li><a class="dropdown-item text-gold fw-bold" href="${basePrefix}admin/login.html"><i class="fa-solid fa-shield-halved me-2"></i>Admin Dashboard</a></li>
+                  <li><a class="dropdown-item text-gold fw-bold" href="/admin/login"><i class="fa-solid fa-shield-halved me-2"></i>Admin Dashboard</a></li>
                 </ul>
               </div>
             </div>
@@ -280,64 +280,64 @@ function getAdminSidebarHTML() {
   
   return `
     <div class="sidebar-brand">
-      <a href="dashboard.html" class="d-flex align-items-center text-decoration-none">
+      <a href="/admin/dashboard" class="d-flex align-items-center text-decoration-none">
         <h5 class="sidebar-brand-text">Aroma Admin<span class="brand-dot">.</span></h5>
       </a>
     </div>
     <ul class="sidebar-menu">
       <li>
-        <a href="dashboard.html" class="sidebar-link" data-page="dashboard"><i class="fa-solid fa-chart-line"></i><span class="sidebar-text">Dashboard</span></a>
+        <a href="/admin/dashboard" class="sidebar-link" data-page="dashboard"><i class="fa-solid fa-chart-line"></i><span class="sidebar-text">Dashboard</span></a>
       </li>
       <li>
-        <a href="products.html" class="sidebar-link" data-page="products"><i class="fa-solid fa-bottle-droplet"></i><span class="sidebar-text">Products</span></a>
+        <a href="/admin/products" class="sidebar-link" data-page="products"><i class="fa-solid fa-bottle-droplet"></i><span class="sidebar-text">Products</span></a>
       </li>
       <li>
-        <a href="categories.html" class="sidebar-link" data-page="categories"><i class="fa-solid fa-tags"></i><span class="sidebar-text">Categories</span></a>
+        <a href="/admin/categories" class="sidebar-link" data-page="categories"><i class="fa-solid fa-tags"></i><span class="sidebar-text">Categories</span></a>
       </li>
       <li>
-        <a href="brands.html" class="sidebar-link" data-page="brands"><i class="fa-solid fa-bookmark"></i><span class="sidebar-text">Brands</span></a>
+        <a href="/admin/brands" class="sidebar-link" data-page="brands"><i class="fa-solid fa-bookmark"></i><span class="sidebar-text">Brands</span></a>
       </li>
       <li>
-        <a href="orders.html" class="sidebar-link" data-page="orders"><i class="fa-solid fa-cart-shopping"></i><span class="sidebar-text">Orders</span></a>
+        <a href="/admin/orders" class="sidebar-link" data-page="orders"><i class="fa-solid fa-cart-shopping"></i><span class="sidebar-text">Orders</span></a>
       </li>
       <li>
-        <a href="customers.html" class="sidebar-link" data-page="customers"><i class="fa-solid fa-users"></i><span class="sidebar-text">Customers</span></a>
+        <a href="/admin/customers" class="sidebar-link" data-page="customers"><i class="fa-solid fa-users"></i><span class="sidebar-text">Customers</span></a>
       </li>
       <li>
-        <a href="reviews.html" class="sidebar-link" data-page="reviews"><i class="fa-solid fa-star"></i><span class="sidebar-text">Reviews</span></a>
+        <a href="/admin/reviews" class="sidebar-link" data-page="reviews"><i class="fa-solid fa-star"></i><span class="sidebar-text">Reviews</span></a>
       </li>
       <li>
-        <a href="coupons.html" class="sidebar-link" data-page="coupons"><i class="fa-solid fa-ticket"></i><span class="sidebar-text">Coupons</span></a>
+        <a href="/admin/coupons" class="sidebar-link" data-page="coupons"><i class="fa-solid fa-ticket"></i><span class="sidebar-text">Coupons</span></a>
       </li>
       <li>
-        <a href="blog.html" class="sidebar-link" data-page="blog"><i class="fa-solid fa-newspaper"></i><span class="sidebar-text">Blogs</span></a>
+        <a href="/admin/blog" class="sidebar-link" data-page="blog"><i class="fa-solid fa-newspaper"></i><span class="sidebar-text">Blogs</span></a>
       </li>
       <li>
-        <a href="banners.html" class="sidebar-link" data-page="banners"><i class="fa-solid fa-image"></i><span class="sidebar-text">Banners</span></a>
+        <a href="/admin/banners" class="sidebar-link" data-page="banners"><i class="fa-solid fa-image"></i><span class="sidebar-text">Banners</span></a>
       </li>
       <li>
-        <a href="subscribers.html" class="sidebar-link" data-page="subscribers"><i class="fa-solid fa-envelope-open-text"></i><span class="sidebar-text">Subscribers</span></a>
+        <a href="/admin/subscribers" class="sidebar-link" data-page="subscribers"><i class="fa-solid fa-envelope-open-text"></i><span class="sidebar-text">Subscribers</span></a>
       </li>
       <li>
-        <a href="analytics.html" class="sidebar-link" data-page="analytics"><i class="fa-solid fa-square-poll-vertical"></i><span class="sidebar-text">Analytics</span></a>
+        <a href="/admin/analytics" class="sidebar-link" data-page="analytics"><i class="fa-solid fa-square-poll-vertical"></i><span class="sidebar-text">Analytics</span></a>
       </li>
       <li>
-        <a href="users.html" class="sidebar-link" data-page="users"><i class="fa-solid fa-user-shield"></i><span class="sidebar-text">Users</span></a>
+        <a href="/admin/users" class="sidebar-link" data-page="users"><i class="fa-solid fa-user-shield"></i><span class="sidebar-text">Users</span></a>
       </li>
       <li>
-        <a href="roles.html" class="sidebar-link" data-page="roles"><i class="fa-solid fa-users-gear"></i><span class="sidebar-text">Roles</span></a>
+        <a href="/admin/roles" class="sidebar-link" data-page="roles"><i class="fa-solid fa-users-gear"></i><span class="sidebar-text">Roles</span></a>
       </li>
       <li>
-        <a href="notifications.html" class="sidebar-link" data-page="notifications"><i class="fa-solid fa-bell"></i><span class="sidebar-text">Notifications</span></a>
+        <a href="/admin/notifications" class="sidebar-link" data-page="notifications"><i class="fa-solid fa-bell"></i><span class="sidebar-text">Notifications</span></a>
       </li>
       <li>
-        <a href="settings.html" class="sidebar-link" data-page="settings"><i class="fa-solid fa-gears"></i><span class="sidebar-text">Settings</span></a>
+        <a href="/admin/settings" class="sidebar-link" data-page="settings"><i class="fa-solid fa-gears"></i><span class="sidebar-text">Settings</span></a>
       </li>
       <li>
-        <a href="profile.html" class="sidebar-link" data-page="profile"><i class="fa-solid fa-id-card"></i><span class="sidebar-text">Profile</span></a>
+        <a href="/admin/profile" class="sidebar-link" data-page="profile"><i class="fa-solid fa-id-card"></i><span class="sidebar-text">Profile</span></a>
       </li>
       <li class="mt-4">
-        <a href="../index.html" class="sidebar-link text-danger"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-text">View Store</span></a>
+        <a href="/" class="sidebar-link text-danger"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="sidebar-text">View Store</span></a>
       </li>
     </ul>
   `;
@@ -346,24 +346,24 @@ function getAdminSidebarHTML() {
 function getAdminHeaderHTML() {
   const currentPath = window.location.pathname;
   let pageName = "Dashboard";
-  if (currentPath.includes("products.html")) pageName = "Products";
-  else if (currentPath.includes("add-product.html")) pageName = "Add Product";
-  else if (currentPath.includes("edit-product.html")) pageName = "Edit Product";
-  else if (currentPath.includes("categories.html")) pageName = "Categories";
-  else if (currentPath.includes("brands.html")) pageName = "Brands";
-  else if (currentPath.includes("orders.html")) pageName = "Orders";
-  else if (currentPath.includes("customers.html")) pageName = "Customers";
-  else if (currentPath.includes("reviews.html")) pageName = "Reviews";
-  else if (currentPath.includes("coupons.html")) pageName = "Coupons";
-  else if (currentPath.includes("blog.html")) pageName = "Blogs";
-  else if (currentPath.includes("banners.html")) pageName = "Banners";
-  else if (currentPath.includes("subscribers.html")) pageName = "Subscribers";
-  else if (currentPath.includes("analytics.html")) pageName = "Analytics";
-  else if (currentPath.includes("users.html")) pageName = "Users";
-  else if (currentPath.includes("roles.html")) pageName = "Roles";
-  else if (currentPath.includes("notifications.html")) pageName = "Notifications";
-  else if (currentPath.includes("settings.html")) pageName = "Settings";
-  else if (currentPath.includes("profile.html")) pageName = "Profile";
+  if (currentPath.includes("products")) pageName = "Products";
+  else if (currentPath.includes("add-product")) pageName = "Add Product";
+  else if (currentPath.includes("edit-product")) pageName = "Edit Product";
+  else if (currentPath.includes("categories")) pageName = "Categories";
+  else if (currentPath.includes("brands")) pageName = "Brands";
+  else if (currentPath.includes("orders")) pageName = "Orders";
+  else if (currentPath.includes("customers")) pageName = "Customers";
+  else if (currentPath.includes("reviews")) pageName = "Reviews";
+  else if (currentPath.includes("coupons")) pageName = "Coupons";
+  else if (currentPath.includes("blog")) pageName = "Blogs";
+  else if (currentPath.includes("banners")) pageName = "Banners";
+  else if (currentPath.includes("subscribers")) pageName = "Subscribers";
+  else if (currentPath.includes("analytics")) pageName = "Analytics";
+  else if (currentPath.includes("users")) pageName = "Users";
+  else if (currentPath.includes("roles")) pageName = "Roles";
+  else if (currentPath.includes("notifications")) pageName = "Notifications";
+  else if (currentPath.includes("settings")) pageName = "Settings";
+  else if (currentPath.includes("profile")) pageName = "Profile";
 
   return `
     <div class="d-flex align-items-center gap-3">
@@ -371,7 +371,7 @@ function getAdminHeaderHTML() {
       <h4 class="mb-0 fw-bold d-none d-sm-block">${pageName}</h4>
       <nav aria-label="breadcrumb" class="d-none d-md-block ms-3">
         <ol class="breadcrumb mb-0">
-          <li class="breadcrumb-item"><a href="dashboard.html" class="text-muted">Admin</a></li>
+          <li class="breadcrumb-item"><a href="/admin/dashboard" class="text-muted">Admin</a></li>
           <li class="breadcrumb-item active" aria-current="page">${pageName}</li>
         </ol>
       </nav>
@@ -408,10 +408,10 @@ function getAdminHeaderHTML() {
             <small class="text-muted">Administrator</small>
           </li>
           <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="profile.html"><i class="fa-regular fa-user me-2"></i>My Profile</a></li>
-          <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gears me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" href="/admin/profile"><i class="fa-regular fa-user me-2"></i>My Profile</a></li>
+          <li><a class="dropdown-item" href="/admin/settings"><i class="fa-solid fa-gears me-2"></i>Settings</a></li>
           <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item text-danger" href="login.html"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
+          <li><a class="dropdown-item text-danger" href="/admin/login"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
         </ul>
       </div>
     </div>

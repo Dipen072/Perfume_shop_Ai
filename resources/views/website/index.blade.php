@@ -143,41 +143,43 @@
         <a href="shop.html" class="text-decoration-none fw-bold text-dark border-bottom border-dark pb-1">View All Products <i class="fa-solid fa-arrow-right ms-1"></i></a>
       </div>
  
-      <!-- Skeleton loading mockup simulator -->
-      <div class="row g-4 skeleton-loader-placeholder">
-        <div class="col-md-3 col-sm-6">
-          <div class="skeleton-card skeleton-loading">
-            <div class="skeleton-img skeleton-loading"></div>
-            <div class="skeleton-title skeleton-loading"></div>
-            <div class="skeleton-price skeleton-loading"></div>
+      <div class="row g-4" id="homepage-products-list">
+        @forelse($featuredProducts as $p)
+          <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card product-card">
+              <div class="product-image-container">
+                @if($p->discount_price)
+                  <span class="product-badge badge-sale">Sale</span>
+                @endif
+                <img src="{{ $p->image ? asset('storage/'.$p->image) : asset('assets/img/placeholder.jpg') }}" alt="{{ $p->name }}" class="product-image" style="height: 250px; object-fit: cover;">
+                <div class="card-actions">
+                  <a href="javascript:void(0)" class="action-btn" title="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+                  <a href="javascript:void(0)" class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></a>
+                  <a href="{{ route('product.details', $p->slug) }}" class="action-btn" title="View Details"><i class="fa-regular fa-eye"></i></a>
+                </div>
+              </div>
+              <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
+                <div>
+                  <small class="text-muted d-block uppercase tracking-wider mb-1" style="font-size:0.75rem;">Aroma Essence</small>
+                  <h6 class="mb-1 font-headings fw-bold"><a href="{{ route('product.details', $p->slug) }}" class="text-dark">{{ $p->name }}</a></h6>
+                  <div class="rating-stars mb-2">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+                <div>
+                  @if($p->discount_price)
+                    <span class="text-danger fw-bold">₹{{ number_format($p->discount_price, 2) }}</span>
+                    <span class="text-decoration-line-through text-muted small ms-2">₹{{ number_format($p->price, 2) }}</span>
+                  @else
+                    <span class="text-gold fw-bold">₹{{ number_format($p->price, 2) }}</span>
+                  @endif
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-          <div class="skeleton-card skeleton-loading">
-            <div class="skeleton-img skeleton-loading"></div>
-            <div class="skeleton-title skeleton-loading"></div>
-            <div class="skeleton-price skeleton-loading"></div>
-          </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-          <div class="skeleton-card skeleton-loading">
-            <div class="skeleton-img skeleton-loading"></div>
-            <div class="skeleton-title skeleton-loading"></div>
-            <div class="skeleton-price skeleton-loading"></div>
-          </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-          <div class="skeleton-card skeleton-loading">
-            <div class="skeleton-img skeleton-loading"></div>
-            <div class="skeleton-title skeleton-loading"></div>
-            <div class="skeleton-price skeleton-loading"></div>
-          </div>
-        </div>
-      </div>
- 
-      <!-- Real Loaded products container -->
-      <div class="row g-4 skeleton-loader-content d-none" id="homepage-products-list">
-        <!-- Populated dynamically via JS -->
+        @empty
+          <div class="col-12 text-center text-muted py-4">No featured products available at the moment.</div>
+        @endforelse
       </div>
     </div>
   </section>
@@ -231,61 +233,9 @@
   <!-- Inline Home Render Helper script -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      renderHomepageProducts();
       setupTimerCountdown();
     });
  
-    function renderHomepageProducts() {
-      const products = JSON.parse(localStorage.getItem("aroma_products")) || [];
-      const container = document.getElementById("homepage-products-list");
-      
-      if (!container) return;
-      
-      let html = "";
-      // Show first 4 active items
-      const activeProducts = products.filter(p => p.status === 'active').slice(0, 4);
-      
-      activeProducts.forEach(p => {
-        const itemPrice = p.salePrice ? p.salePrice : p.price;
-        const discountBadge = p.salePrice ? `<span class="product-badge badge-sale">Sale</span>` : "";
-        const priceHTML = p.salePrice ? `
-          <span class="text-danger fw-bold">${formatPrice(p.salePrice)}</span>
-          <span class="text-decoration-line-through text-muted small ms-2">${formatPrice(p.price)}</span>
-        ` : `<span class="text-gold fw-bold">${formatPrice(p.price)}</span>`;
-
-        html += `
-          <div class="col-md-3 col-sm-6 mb-4">
-            <div class="card product-card">
-              <div class="product-image-container">
-                ${discountBadge}
-                <img src="${p.images[0]}" alt="${p.name}" class="product-image">
-                ${p.images[1] ? `<img src="${p.images[1]}" alt="${p.name} Hover" class="product-image-hover">` : ''}
-                <div class="card-actions">
-                  <a href="javascript:void(0)" onclick="addToCart(${p.id})" class="action-btn" title="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></a>
-                  <a href="javascript:void(0)" onclick="addToWishlist(${p.id})" class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></a>
-                  <a href="product-details.html?id=${p.id}" class="action-btn" title="View Details"><i class="fa-regular fa-eye"></i></a>
-                </div>
-              </div>
-              <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
-                <div>
-                  <small class="text-muted d-block uppercase tracking-wider mb-1" style="font-size:0.75rem;">${p.brand}</small>
-                  <h6 class="mb-1 font-headings fw-bold"><a href="product-details.html?id=${p.id}" class="text-dark">${p.name}</a></h6>
-                  <div class="rating-stars mb-2">
-                    ${'<i class="fa-solid fa-star"></i>'.repeat(Math.round(p.rating))}
-                    ${'<i class="fa-regular fa-star"></i>'.repeat(5 - Math.round(p.rating))}
-                  </div>
-                </div>
-                <div>
-                  ${priceHTML}
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-
     function setupTimerCountdown() {
       let hours = 2;
       let minutes = 48;

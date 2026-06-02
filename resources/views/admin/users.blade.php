@@ -1,22 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manage Users - Aroma Essence</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-  <link rel="stylesheet" href="../assets/css/dark-mode.css">
-</head>
-<body class="admin-body">
+@extends('admin.layout.structure')
 
-  <div id="admin-sidebar" class="admin-sidebar"></div>
+@section('title', 'Manage Users - Aroma Essence')
 
-  <div class="admin-wrapper">
-    <div id="admin-header" class="admin-header"></div>
-
+@section('content')
     <div class="container-fluid py-4">
 
       <!-- Page Header -->
@@ -89,7 +75,6 @@
         </div>
       </div>
     </div>
-  </div>
 
   <!-- Add User Modal -->
   <div class="modal fade" id="addUserModal" tabindex="-1">
@@ -133,11 +118,9 @@
       </div>
     </div>
   </div>
+@endsection
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/admin.js"></script>
+@section('extra_js')
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       renderUsersTable();
@@ -180,5 +163,4 @@
       updateUserStats();
     }
   </script>
-</body>
-</html>
+@endsection

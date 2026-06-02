@@ -128,14 +128,49 @@
 
           <!-- Product Grid/List display -->
           <div class="row g-4" id="shop-products-container">
-            <!-- Dynamically populated -->
+            @forelse($products as $p)
+            <div class="col-md-4 col-sm-6 mb-4">
+              <div class="card product-card">
+                <div class="product-image-container">
+                  @if($p->discount_price)
+                    <span class="product-badge badge-sale">Sale</span>
+                  @endif
+                  <img src="{{ $p->image ? asset('storage/'.$p->image) : asset('assets/img/placeholder.jpg') }}" alt="{{ $p->name }}" class="product-image" style="height: 250px; object-fit: cover;">
+                  <div class="card-actions">
+                    <a href="javascript:void(0)" class="action-btn" title="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="javascript:void(0)" class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></a>
+                    <a href="{{ route('product.details', $p->slug) }}" class="action-btn" title="View Details"><i class="fa-regular fa-eye"></i></a>
+                  </div>
+                </div>
+                <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
+                  <div>
+                    <small class="text-muted d-block uppercase tracking-wider mb-1" style="font-size:0.75rem;">Aroma Essence</small>
+                    <h6 class="mb-1 font-headings fw-bold"><a href="{{ route('product.details', $p->slug) }}" class="text-dark">{{ $p->name }}</a></h6>
+                    <div class="rating-stars mb-2">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                  <div>
+                    @if($p->discount_price)
+                      <span class="text-danger fw-bold">₹{{ number_format($p->discount_price, 2) }}</span>
+                      <span class="text-decoration-line-through text-muted small ms-2">₹{{ number_format($p->price, 2) }}</span>
+                    @else
+                      <span class="text-gold fw-bold">₹{{ number_format($p->price, 2) }}</span>
+                    @endif
+                  </div>
+                </div>
+              </div>
+            </div>
+            @empty
+              <div class="col-12 text-center text-muted py-4">No products found matching your criteria.</div>
+            @endforelse
           </div>
 
           <!-- Pagination -->
           <nav aria-label="Catalog Page Navigation" class="mt-5">
-            <ul class="pagination justify-content-center" id="shop-pagination">
-              <!-- Dynamic page links -->
-            </ul>
+            <div class="d-flex justify-content-center" id="shop-pagination">
+              {{ $products->links('pagination::bootstrap-5') }}
+            </div>
           </nav>
         </div>
       </div>
@@ -146,69 +181,6 @@
 @section('extra_js')
   <!-- Shop Specific Dynamic script logic -->
   <script>
-    let viewMode = 'grid';
-    let filteredProducts = [];
-    let currentPage = 1;
-    const itemsPerPage = 6;
-
-    document.addEventListener("DOMContentLoaded", () => {
-      loadFilterCheckboxes();
-      parseUrlParameters();
-      applyActiveFilters();
-    });
-
-    function loadFilterCheckboxes() {
-      const categories = JSON.parse(localStorage.getItem("aroma_categories")) || [];
-      const brands = JSON.parse(localStorage.getItem("aroma_brands")) || [];
-
-      // Render category filters
-      const catCheck = document.getElementById("categories-checkboxes");
-      if (catCheck) {
-        catCheck.innerHTML = categories.map(c => `
-          <div class="form-check mb-1">
-            <input class="form-check-input filter-category-check" type="checkbox" value="${c.name}" id="cat-${c.id}" onchange="applyActiveFilters()">
-            <label class="form-check-label small" for="cat-${c.id}">${c.name}</label>
-          </div>
-        `).join('');
-      }
-
-      // Render brand filters
-      const brandCheck = document.getElementById("brands-checkboxes");
-      if (brandCheck) {
-        brandCheck.innerHTML = brands.map(b => `
-          <div class="form-check mb-1">
-            <input class="form-check-input filter-brand-check" type="checkbox" value="${b.name}" id="brand-${b.id}" onchange="applyActiveFilters()">
-            <label class="form-check-label small" for="brand-${b.id}">${b.name}</label>
-          </div>
-        `).join('');
-      }
-    }
-
-    function parseUrlParameters() {
-      const params = new URLSearchParams(window.location.search);
-      const categoryParam = params.get("category");
-      const brandParam = params.get("brand");
-
-      if (categoryParam) {
-        const checks = document.querySelectorAll(".filter-category-check");
-        checks.forEach(c => {
-          if (c.value === categoryParam) c.checked = true;
-        });
-      }
-
-      if (brandParam) {
-        const checks = document.querySelectorAll(".filter-brand-check");
-        checks.forEach(c => {
-          if (c.value === brandParam) c.checked = true;
-        });
-      }
-    }
-
-    function updatePriceValue(val) {
-      document.getElementById("price-slider-value").innerText = `Max: ${formatPrice(val)}`;
-      applyActiveFilters();
-    }
-
     function toggleMobileFilters() {
       const sidebar = document.querySelector(".filters-sidebar");
       const overlay = document.querySelector(".filters-overlay");
@@ -216,197 +188,6 @@
         sidebar.classList.toggle("active");
         overlay.classList.toggle("active");
       }
-    }
-
-    function setViewMode(mode) {
-      viewMode = mode;
-      document.getElementById("grid-view-btn").classList.toggle("active", mode === 'grid');
-      document.getElementById("list-view-btn").classList.toggle("active", mode === 'list');
-      renderCatalog();
-    }
-
-    function applyActiveFilters() {
-      const products = JSON.parse(localStorage.getItem("aroma_products")) || [];
-      const searchQuery = document.getElementById("filter-search-input").value.trim().toLowerCase();
-      
-      // Selected Category array
-      const selectedCats = Array.from(document.querySelectorAll(".filter-category-check:checked")).map(el => el.value);
-      // Selected Brands array
-      const selectedBrands = Array.from(document.querySelectorAll(".filter-brand-check:checked")).map(el => el.value);
-      // Max price
-      const maxPrice = parseFloat(document.getElementById("priceRangeSlider").value);
-      // Star rating check
-      const ratingChecks = Array.from(document.querySelectorAll(".filter-rating-check:checked")).map(el => parseFloat(el.value));
-      // Out of Stock check
-      const excludeOutStock = document.getElementById("filter-stock-check").checked;
-
-      // Filter products
-      filteredProducts = products.filter(p => {
-        if (p.status !== 'active') return false;
-
-        // Search matches
-        const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
-        // Category checks
-        const matchesCategory = selectedCats.length === 0 || selectedCats.includes(p.category);
-        // Brand checks
-        const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(p.brand);
-        // Price checks
-        const itemPrice = p.salePrice ? p.salePrice : p.price;
-        const matchesPrice = itemPrice <= maxPrice;
-        // Rating checks
-        const matchesRating = ratingChecks.length === 0 || ratingChecks.some(r => p.rating >= r);
-        // Stock checks
-        const matchesStock = !excludeOutStock || p.stock > 0;
-
-        return matchesSearch && matchesCategory && matchesBrand && matchesPrice && matchesRating && matchesStock;
-      });
-
-      // Sorting operations
-      const sortVal = document.getElementById("sort-selector").value;
-      if (sortVal === "price-low") {
-        filteredProducts.sort((a, b) => (a.salePrice || a.price) - (b.salePrice || b.price));
-      } else if (sortVal === "price-high") {
-        filteredProducts.sort((a, b) => (b.salePrice || b.price) - (a.salePrice || a.price));
-      } else if (sortVal === "rating") {
-        filteredProducts.sort((a, b) => b.rating - a.rating);
-      } else {
-        // Featured
-        filteredProducts.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-      }
-
-      currentPage = 1;
-      renderCatalog();
-    }
-
-    function renderCatalog() {
-      const container = document.getElementById("shop-products-container");
-      const counter = document.getElementById("results-counter");
-
-      if (!container) return;
-
-      counter.innerText = `Showing ${filteredProducts.length} products`;
-
-      if (filteredProducts.length === 0) {
-        container.innerHTML = `
-          <div class="col-12 text-center py-5">
-            <i class="fa-solid fa-magnifying-glass fs-1 text-muted mb-3"></i>
-            <h5>No products found</h5>
-            <p class="text-muted small">Try adjusting your filters or search keywords.</p>
-          </div>
-        `;
-        document.getElementById("shop-pagination").innerHTML = "";
-        return;
-      }
-
-      // Paginated slice
-      const startIdx = (currentPage - 1) * itemsPerPage;
-      const paginatedProducts = filteredProducts.slice(startIdx, startIdx + itemsPerPage);
-
-      let html = "";
-      paginatedProducts.forEach(p => {
-        const itemPrice = p.salePrice ? p.salePrice : p.price;
-        const discountBadge = p.salePrice ? `<span class="product-badge badge-sale">Sale</span>` : "";
-        const priceHTML = p.salePrice ? `
-          <span class="text-danger fw-bold">${formatPrice(p.salePrice)}</span>
-          <span class="text-decoration-line-through text-muted small ms-2">${formatPrice(p.price)}</span>
-        ` : `<span class="text-gold fw-bold">${formatPrice(p.price)}</span>`;
-
-        if (viewMode === 'grid') {
-          html += `
-            <div class="col-md-4 col-sm-6 mb-4">
-              <div class="card product-card">
-                <div class="product-image-container">
-                  ${discountBadge}
-                  <img src="${p.images[0]}" alt="${p.name}" class="product-image">
-                  ${p.images[1] ? `<img src="${p.images[1]}" alt="${p.name} Hover" class="product-image-hover">` : ''}
-                  <div class="card-actions">
-                    <a href="javascript:void(0)" onclick="addToCart(${p.id})" class="action-btn" title="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></a>
-                    <a href="javascript:void(0)" onclick="addToWishlist(${p.id})" class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></a>
-                    <a href="product-details.html?id=${p.id}" class="action-btn" title="View Details"><i class="fa-regular fa-eye"></i></a>
-                  </div>
-                </div>
-                <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
-                  <div>
-                    <small class="text-muted d-block uppercase tracking-wider mb-1" style="font-size:0.75rem;">${p.brand}</small>
-                    <h6 class="mb-1 font-headings fw-bold"><a href="product-details.html?id=${p.id}" class="text-dark">${p.name}</a></h6>
-                    <div class="rating-stars mb-2">
-                      ${'<i class="fa-solid fa-star"></i>'.repeat(Math.round(p.rating))}
-                      ${'<i class="fa-regular fa-star"></i>'.repeat(5 - Math.round(p.rating))}
-                    </div>
-                  </div>
-                  <div>
-                    ${priceHTML}
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        } else {
-          // List View
-          html += `
-            <div class="col-12 mb-3">
-              <div class="card product-card flex-row p-3 align-items-center">
-                <img src="${p.images[0]}" alt="${p.name}" class="rounded border me-3" style="width: 140px; height: 140px; object-fit: cover;">
-                <div class="flex-grow-1">
-                  <small class="text-muted uppercase tracking-wider">${p.brand}</small>
-                  <h5 class="font-headings fw-bold mb-1">${p.name}</h5>
-                  <div class="rating-stars mb-2">
-                    ${'<i class="fa-solid fa-star"></i>'.repeat(Math.round(p.rating))}
-                    ${'<i class="fa-regular fa-star"></i>'.repeat(5 - Math.round(p.rating))}
-                  </div>
-                  <p class="small text-muted mb-2 text-truncate" style="max-width: 500px;">${p.description}</p>
-                  <div>${priceHTML}</div>
-                </div>
-                <div class="d-flex flex-column gap-2 ms-auto">
-                  <a href="javascript:void(0)" onclick="addToCart(${p.id})" class="btn btn-premium btn-sm py-2 px-3"><i class="fa-solid fa-cart-shopping me-1"></i> Add</a>
-                  <a href="javascript:void(0)" onclick="addToWishlist(${p.id})" class="btn btn-premium-outline btn-sm py-2 px-3"><i class="fa-regular fa-heart me-1"></i> Wishlist</a>
-                  <a href="product-details.html?id=${p.id}" class="btn btn-light btn-sm text-center py-2 px-3 border"><i class="fa-regular fa-eye me-1"></i> View</a>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      });
-      container.innerHTML = html;
-      renderPaginationControls();
-    }
-
-    function renderPaginationControls() {
-      const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-      const container = document.getElementById("shop-pagination");
-
-      if (totalPages <= 1) {
-        container.innerHTML = "";
-        return;
-      }
-
-      let html = `
-        <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
-          <a class="page-link rounded-0 text-dark" href="javascript:void(0)" onclick="changePage(${currentPage - 1})"><i class="fa-solid fa-angle-left"></i></a>
-        </li>
-      `;
-
-      for (let i = 1; i <= totalPages; i++) {
-        html += `
-          <li class="page-item ${currentPage === i ? 'active' : ''}">
-            <a class="page-link rounded-0 ${currentPage === i ? 'bg-gold text-dark border-gold' : 'text-dark'}" href="javascript:void(0)" onclick="changePage(${i})">${i}</a>
-          </li>
-        `;
-      }
-
-      html += `
-        <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
-          <a class="page-link rounded-0 text-dark" href="javascript:void(0)" onclick="changePage(${currentPage + 1})"><i class="fa-solid fa-angle-right"></i></a>
-        </li>
-      `;
-
-      container.innerHTML = html;
-    }
-
-    function changePage(pageNum) {
-      currentPage = pageNum;
-      renderCatalog();
-      window.scrollTo({ top: 150, behavior: "smooth" });
     }
   </script>
 @endsection
